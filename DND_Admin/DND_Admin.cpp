@@ -32,6 +32,11 @@ int main(int argc, char* argv[])
 		DB.sql_console();
 		return EXIT_SUCCESS;
 	}
+	else if (argc > 1)
+	{
+		print("invalid arguemnt, try --sql\n");
+		return -1;
+	}
 
 	try
 	{

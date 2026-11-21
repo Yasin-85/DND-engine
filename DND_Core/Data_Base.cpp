@@ -2035,12 +2035,20 @@ void Data_Base::sql_console()
 {
 	std::string input;
 
+	std::cout << "type help for more information\ntype exit to exit the program\n";
+
 	while (true)
 	{
 		std::cout << "sqlite> ";
 		
 		if (!std::getline(std::cin, input))
 			break;
+
+		if (input == "help")
+		{
+			std::cout << "this is a sqlite CLI to directly access the DB and change it willingly\n"
+				<< "now be careful since this is total Administration access and will accept all sql/sqlite commands and will corrupt the save file if not handeled correctly\n";
+		}
 
 		if (input == "exit")
 			break;
