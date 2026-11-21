@@ -48,7 +48,7 @@ public:
 
 	void party_resting(const Data_Base_Lambda& data_base_lambda, const Entity_Manager_Lambda& entity_manager_lambda, const Shop_Lambda& shop_lambda);
 
-	void calculate_avg_level();
+	int calculate_avg_level();
 
 	void share_gold(int from_index, int to_index, int amount);
 

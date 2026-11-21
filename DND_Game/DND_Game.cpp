@@ -22,7 +22,7 @@
 /////////////////////////////////////////////////////////////////////////////////////////////////////
 
 bool main_menu(Entity_Manager_Lambda& EM_lambda, std::unique_ptr<Party>& party);
-void travel(Location_Manager_Lambda& LM_lambda, std::unique_ptr<Party>& party);
+void travel(Location_Manager_Lambda& LM_lambda, Entity_Manager_Lambda& EM_lambda, std::unique_ptr<Party>& party);
 void quest_tracker(Quest_Manager_Lambda& QM_lambda, std::unique_ptr<Party>& party);
 void quest_tackle(Quest_Manager_Lambda& QM_lambda, std::unique_ptr<Party>& party);
 
@@ -300,8 +300,9 @@ void travel(Location_Manager_Lambda& LM_lambda, Entity_Manager_Lambda& EM_lambda
 									auto EM_it = EM_lambda.get_entity_manager().begin();
 									std::advance(EM_it, rand_index);
 
-									if (auto p = EM_it->second.lock())
 									{
+										auto p = EM_it->second;
+
 										if (!p->get_is_player() && p->get_level() <= avg_Plevel && total_Elevel + p->get_level() <= total_Plevel)
 										{
 											random_enemies[EM_it->first].enemy_ptr = EM_it->second;
@@ -488,11 +489,12 @@ void quest_tracker(Quest_Manager_Lambda& QM_lambda, std::unique_ptr<Party>& part
 						break;
 
 					case 4:
+					{
 						print_line(5);
 
 						print("which quest do u wish to accept\n", 5);
 						int quest_id = ask_id(untouched_quests, false,
-							[&]{
+							[&] {
 								for (auto& v : untouched_quests)
 								{
 									print(std::to_string(v.first) + " ", 5);
@@ -501,9 +503,10 @@ void quest_tracker(Quest_Manager_Lambda& QM_lambda, std::unique_ptr<Party>& part
 										o->display_info_without_enemies();
 								}
 							});
-					
+
 						p->add_ongoing_quest(quest_id);
 						print("quest added\n", 5);
+					}
 						break;
 
 					case 5:

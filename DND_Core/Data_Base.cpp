@@ -2033,7 +2033,18 @@ void Data_Base::set_update_quest()
 
 void Data_Base::sql_console()
 {
+	std::string input;
 
+	while (true)
+	{
+		std::cout << "sqlite> ";
+		
+		if (!std::getline(std::cin, input))
+			break;
+
+		if (input == "exit")
+			break;
+	}
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////

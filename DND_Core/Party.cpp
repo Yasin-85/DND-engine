@@ -348,7 +348,7 @@ void Party::party_resting(const Data_Base_Lambda& data_base_lambda, const Entity
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////
 
-void Party::calculate_avg_level()
+int Party::calculate_avg_level()
 {
 	int avg{ 0 };
 
@@ -360,7 +360,7 @@ void Party::calculate_avg_level()
 		}
 	}
 
-	set_avg_level(avg / get_party_size());
+	return (avg / get_party_size());
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////
