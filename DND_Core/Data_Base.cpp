@@ -2031,8 +2031,46 @@ void Data_Base::set_update_quest()
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////
 
+int sql_call_back(void* data, int argc, char** argv, char** azColName)
+{
+	for (int i = 0; i < argc; i++)
+	{
+		std::cout << azColName[i] << ": ";
+
+		if (argv[i] != nullptr)
+		{
+			std::cout << argv[i];
+		}
+		else
+		{
+			std::cout << "NULL";
+		}
+
+		std::cout << " | ";
+	}
+
+	std::cout << '\n';
+
+	return 0;
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+
 void Data_Base::sql_console()
 {
+	int rc = sqlite3_open("Save_File.db", &db);
+	sqlite3_stmt* stmt{ nullptr };
+
+	if (rc != SQLITE_OK)
+	{
+		std::cerr << sqlite3_errmsg(db) << '\n';
+		throw std::runtime_error("database open failed");
+	}
+	else
+	{
+		std::cout << "database opened.\n";
+	}
+
 	std::string input;
 
 	std::cout << "type help for more information\ntype exit to exit the program\n";
@@ -2040,7 +2078,7 @@ void Data_Base::sql_console()
 	while (true)
 	{
 		std::cout << "sqlite> ";
-		
+
 		if (!std::getline(std::cin, input))
 			break;
 
@@ -2052,6 +2090,16 @@ void Data_Base::sql_console()
 
 		if (input == "exit")
 			break;
+
+		char* error_msg = nullptr;
+
+		int result = sqlite3_exec(db, input.c_str(), sql_call_back, nullptr, &error_msg);
+
+		if (result != SQLITE_OK)
+		{
+			std::cerr << "SQL error : " << error_msg << '\n';
+			sqlite3_free(error_msg);
+		}
 	}
 }
 

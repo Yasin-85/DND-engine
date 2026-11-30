@@ -121,6 +121,7 @@ public:
 	void set_update_quest();
 
 	//SQL CONSOLE CLI
+	
 	void sql_console();
 
 	//CONSTRUCTOR
