@@ -100,7 +100,7 @@ void Item::display_properties() const
 	}
 	else
 	{
-		print("no propery\n");
+		print("no property\n");
 	}
 }
 

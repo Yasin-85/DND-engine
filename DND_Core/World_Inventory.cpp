@@ -324,6 +324,7 @@ void World_Inventory::set_display_by_class_child_type()
 {
 	lambda->display_by_class_child_type = [this]()
 		{
+			bool found{ false };
 			print_line();
 
 			if (!this->lambda->get_world_inventory().empty())
@@ -341,11 +342,15 @@ void World_Inventory::set_display_by_class_child_type()
 					{
 						if (it.second->child_type() == type)
 						{
+							found = true;
 							print(std::to_string(it.first) + " ");
 							it.second->display_details();
 							it.second->display_properties();
 						}
 					}
+
+					if (!found)
+						print("no item of that type was found\n");
 				}
 				catch (const std::exception& e)
 				{
@@ -379,7 +384,7 @@ void World_Inventory::set_display_by_name()
 
 				if (!ids.empty())
 				{
-					print(std::to_string(ids.size()) + " items found\n");
+					print(std::to_string(ids.size()) + " item/s found\n");
 
 					for (const auto& v : ids)
 					{
@@ -429,8 +434,8 @@ void World_Inventory::update_item(const Data_Base_Lambda& data_base_lambda)
 			{
 				print_line();
 				print("1.add a property to properties\n"
-					"2.remove a proeprty from properties\n"
-					"3.update the item's info\n"
+					"2.remove a property from properties\n"
+					"3.update the item's stats and info\n"
 					"4.go back\n");
 
 				choice = input<int>("your choice : ");
@@ -464,7 +469,7 @@ void World_Inventory::update_item(const Data_Base_Lambda& data_base_lambda)
 
 					world_inventory.at(id)->display_properties();
 
-					property = input<std::string>("proeprty you wish to remove : ");
+					property = input<std::string>("property you wish to remove : ");
 
 					print("are you sure you want to remove this property ?\n");
 
