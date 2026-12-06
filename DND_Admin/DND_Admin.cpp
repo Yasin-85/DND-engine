@@ -85,7 +85,7 @@ int main(int argc, char* argv[])
 						"3.display all\n"
 						"4.display by type (weapon, armor, spell_scroll, consumable)\n"
 						"5.find by name\n"
-						"6.update an item (details)\n"
+						"6.update an item (stats and details)\n"
 						"7.go back\n");
 
 					choice = input<int>("your choice : ");

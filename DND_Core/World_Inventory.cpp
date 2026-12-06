@@ -403,7 +403,7 @@ void World_Inventory::set_display_by_name()
 			{
 				std::vector<int> ids;
 				std::string name;
-				name = input<std::string>("please enter the name of the item : ");
+				name = input<std::string>("please enter the name of the item (caps sensetive) : ");
 
 				for (const auto& it : this->world_inventory)
 				{
@@ -492,8 +492,9 @@ void World_Inventory::update_item(const Data_Base_Lambda& data_base_lambda)
 
 					world_inventory.at(id)->add_property(property);
 
-					world_inventory.at(id)->display_properties();
 					print("done\n");
+
+					world_inventory.at(id)->display_properties();
 					break;
 				}
 
