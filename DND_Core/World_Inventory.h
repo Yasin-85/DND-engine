@@ -38,4 +38,7 @@ public:
 
 	//CONSTRUCTOR
 	World_Inventory();
+
+	//DESTRUCTOR
+	~World_Inventory();
 };

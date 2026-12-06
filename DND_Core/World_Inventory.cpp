@@ -44,7 +44,6 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 {
 	int id;
 	int choice;
-	bool no_exit{ true };
 
 	std::string name, type;
 	std::vector<std::string> properties;
@@ -62,11 +61,12 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 	int mana_cost;
 
 	int health_restore, mana_restore, level_requirement;
-	while (no_exit)
+
+	while (true)
 	{
 		print_line();
 
-		print("what item do u wish to make 1.weapon  2.armor  3.spell scroll  4.consumable  5.go back\n");
+		print("what item do you wish to make 1.weapon  2.armor  3.spell scroll  4.consumable  5.go back\n");
 		choice = input<int>("your choice : ");
 
 		properties.clear();
@@ -90,12 +90,14 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 			dmg_bonus = input<int>("damage bonus : ");
 			range = input<float>("range (meters) : ");
 
-			if (std::cin.peek() == '\n')
-				std::cin.ignore();
 			print("enter properties separated by spaces (if no properties exist just press enter) : \n");
+
 			std::cin.ignore(1000, '\n');
+
 			getline(std::cin, line);
+
 			std::istringstream stream1(line);
+
 			while (stream1 >> property)
 				properties.push_back(property);
 
@@ -112,6 +114,9 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 			{
 				std::cerr << e.what() << '\n';
 				print("weapon creation failed\n");
+
+				if (world_inventory.contains(id))
+					world_inventory.erase(id);
 			}
 			break;
 		}
@@ -131,12 +136,14 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 			max_dex_bonus = input<int>("maximum dex bonus : ");
 			stealth_friendly = input<bool>("is it stealthy (1 for true, 0 for false) : ");
 
-			if (std::cin.peek() == '\n')
-				std::cin.ignore();
 			print("enter properties separated by spaces (if no properties exist just press enter) : \n");
+
 			std::cin.ignore(1000, '\n');
+
 			getline(std::cin, line);
+
 			std::istringstream stream2(line);
+
 			while (stream2 >> property)
 				properties.push_back(property);
 
@@ -153,6 +160,9 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 			{
 				std::cerr << e.what() << '\n';
 				print("armor creation failed\n");
+
+				if (world_inventory.contains(id))
+					world_inventory.erase(id);
 			}
 			break;
 		}
@@ -160,7 +170,7 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 			//SPELL
 		{
 			print_line();
-			print("please enter the spell Scroll details in order\n");
+			print("please enter the spell scroll details in order\n");
 
 			id = ask_id(lambda->get_world_inventory(), true, lambda->display_all);
 			name = input<std::string>("name : ");
@@ -175,12 +185,14 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 			element = input<std::string>("element : ");
 			mana_cost = input<int>("mana cost : ");
 
-			if (std::cin.peek() == '\n')
-				std::cin.ignore();
 			print("enter properties separated by spaces (if no properties exist just press enter) : \n");
+
 			std::cin.ignore(1000, '\n');
+
 			getline(std::cin, line);
+
 			std::istringstream stream3(line);
+
 			while (stream3 >> property)
 				properties.push_back(property);
 
@@ -191,12 +203,15 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 					dmg_dice_count, range, element, mana_cost);
 
 				data_base_lambda.insert_item(*world_inventory.at(id), id);
-				print("new spell Scroll created\n");
+				print("new spell scroll created\n");
 			}
 			catch (const std::exception& e)
 			{
 				std::cerr << e.what() << '\n';
-				print("spell Scroll creation failed\n");
+				print("spell scroll creation failed\n");
+
+				if (world_inventory.contains(id))
+					world_inventory.erase(id);
 			}
 			break;
 		}
@@ -204,7 +219,7 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 			//CONSUMABLE
 		{
 			print_line();
-			print("please enter the Consumable details in order\n");
+			print("please enter the consumable details in order\n");
 
 			id = ask_id(lambda->get_world_inventory(), true, lambda->display_all);
 			name = input<std::string>("name : ");
@@ -213,14 +228,14 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 			is_magical = input<bool>("is it magical (1 for true, 0 for false) : ");
 
 			health_restore = input<int>("health restoration points : ");
-			mana_restore = input<int>("mana resoration points : ");
+			mana_restore = input<int>("mana restoration points : ");
 			level_requirement = input<int>("level requirement : ");
 
 			print("enter properties separated by spaces (if no properties exist just press enter) : \n");
 			std::cin.ignore(1000, '\n');
 			getline(std::cin, line);
-			std::istringstream stream3(line);
-			while (stream3 >> property)
+			std::istringstream stream4(line);
+			while (stream4 >> property)
 				properties.push_back(property);
 
 			try
@@ -229,23 +244,25 @@ void World_Inventory::add_item(const Data_Base_Lambda& data_base_lambda)
 					properties, health_restore, mana_restore, level_requirement);
 
 				data_base_lambda.insert_item(*world_inventory.at(id), id);
-				print("new Consumable created\n");
+				print("new consumable created\n");
 			}
 			catch (const std::exception& e)
 			{
 				std::cerr << e.what() << '\n';
 				print("Consumable creation failed\n");
+
+				if (world_inventory.contains(id))
+					world_inventory.erase(id);
 			}
 			break;
 		}
 
 		case 5:
 			print("going back\n");
-			no_exit = false;
-			break;
+			return;
 
 		default:
-			throw std::invalid_argument("wrong item type entered (weapon, armor, spell)");
+			print("invalid input entered\n");
 			break;
 		}
 	}
@@ -275,9 +292,18 @@ bool World_Inventory::remove_item(const Data_Base_Lambda& data_base_lambda)
 
 			if (choice == 'Y')
 			{
+				try
+				{
+					data_base_lambda.delete_from_main_container(id, Container_Type::Item);
+					print("item deleted\n");
+				}
+				catch (const std::exception& e)
+				{
+					std::cerr << e.what() << '\n';
+					return false;
+				}				
+
 				world_inventory.erase(id);
-				data_base_lambda.delete_from_main_container(id, Container_Type::Item);
-				print("item deleted\n");
 				return true;
 			}
 
@@ -293,7 +319,10 @@ bool World_Inventory::remove_item(const Data_Base_Lambda& data_base_lambda)
 		} while (choice != 'Y' && choice != 'N');
 	}
 	else
+	{
 		print("item container is empty\n");
+		return false;
+	}
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -426,9 +455,8 @@ void World_Inventory::update_item(const Data_Base_Lambda& data_base_lambda)
 		print("please enter the id of the item you wish to update\n");
 		int id = ask_id(lambda->get_world_inventory(), false, lambda->display_all);
 		int choice;
-		bool no_exit{ true };
 
-		while (no_exit)
+		while (true)
 		{
 			try
 			{
@@ -452,8 +480,17 @@ void World_Inventory::update_item(const Data_Base_Lambda& data_base_lambda)
 
 					property = input<std::string>("property you wish to add : ");
 
+					try
+					{
+						data_base_lambda.update_properties(world_inventory.at(id)->get_properties(), Container_Type::Item, id);
+					}
+					catch (const std::exception& e)
+					{
+						std::cerr << e.what() << '\n';
+						break;
+					}
+
 					world_inventory.at(id)->add_property(property);
-					data_base_lambda.update_properties(world_inventory.at(id)->get_properties(), Container_Type::Item, id);
 
 					world_inventory.at(id)->display_properties();
 					print("done\n");
@@ -480,8 +517,17 @@ void World_Inventory::update_item(const Data_Base_Lambda& data_base_lambda)
 
 						if (deletion_choice == 'Y')
 						{
+							try
+							{
+								data_base_lambda.update_properties(world_inventory.at(id)->get_properties(), Container_Type::Item, id);
+							}
+							catch (const std::exception& e)
+							{
+								std::cerr << e.what() << '\n';
+								break;
+							}
+
 							world_inventory.at(id)->remove_property(property);
-							data_base_lambda.update_properties(world_inventory.at(id)->get_properties(), Container_Type::Item, id);
 						}
 
 						else if (deletion_choice == 'N')
@@ -491,6 +537,7 @@ void World_Inventory::update_item(const Data_Base_Lambda& data_base_lambda)
 							print("invalid choice entered\n");
 
 					} while (deletion_choice != 'Y' && deletion_choice != 'N');
+
 					break;
 				}
 
@@ -597,7 +644,15 @@ void World_Inventory::update_item(const Data_Base_Lambda& data_base_lambda)
 
 					world_inventory.at(id)->display_details();
 
-					data_base_lambda.update_item(*world_inventory.at(id), id);
+					try
+					{
+						data_base_lambda.update_item(*world_inventory.at(id), id);
+					}
+					catch (const std::exception& e)
+					{
+						std::cerr << e.what() << '\n';
+						print("item desync, restart the program\n");
+					}
 
 					print("done\n");
 					break;
@@ -605,8 +660,7 @@ void World_Inventory::update_item(const Data_Base_Lambda& data_base_lambda)
 
 				case 4:
 					print("going back\n");
-					no_exit = false;
-					break;
+					return;
 
 				default:
 					print("invalid choice entered\n");
@@ -636,3 +690,7 @@ World_Inventory::World_Inventory() : lambda(std::make_unique<World_Inventory_Lam
 	set_display_by_name();
 	set_get_item();
 }
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+
+World_Inventory::~World_Inventory() = default;

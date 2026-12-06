@@ -97,7 +97,9 @@ int main(int argc, char* argv[])
 						break;
 
 					case 2:
-						if (WI.remove_item(*DB.lambda)) DB.reload(*EM.lambda, *LM.lambda, *QM.lambda, *RM.lambda, *WI.lambda);
+						if (WI.remove_item(*DB.lambda)) 
+							DB.reload(*EM.lambda, *LM.lambda, *QM.lambda, *RM.lambda, *WI.lambda);
+
 						break;
 
 					case 3:
@@ -163,7 +165,9 @@ int main(int argc, char* argv[])
 						break;
 
 					case 2:
-						if (EM.remove_entity(*DB.lambda)) DB.reload(*EM.lambda, *LM.lambda, *QM.lambda, *RM.lambda, *WI.lambda);
+						if (EM.remove_entity(*DB.lambda)) 
+							DB.reload(*EM.lambda, *LM.lambda, *QM.lambda, *RM.lambda, *WI.lambda);
+
 						break;
 
 					case 3:
